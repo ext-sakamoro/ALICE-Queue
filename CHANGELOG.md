@@ -5,6 +5,9 @@ All notable changes to ALICE-Queue will be documented in this file.
 ## [Unreleased]
 
 ### Security
+- 依存: alice-sign を 0.2 に上げた (ed25519-dalek 3 / curve25519-dalek 5.1.0) RUSTSEC-2026-0620 (curve25519-dalek 4.x の AVX-512 backend の scalar 乗算) の版を解決から外す 鍵・署名の byte 列は同じ (alice-sign の golden で固定)
+
+### Security
 - bincode 1.3.3 (RUSTSEC-2025-0141) の保留を消し、`deny.toml` の ignore を空にした alice-text 3.0.0 は bincode を引かない (保存する payload は alice-serial の bincode1) `scripts/no_bincode_in_graph.sh` が全 feature (`text` を含む) の依存 graph に bincode が入ると落ちる (0 package も落ちる)、`security-audit.yml` の cargo deny の job で走る
 - `deny.toml`: alice-text 3.0.0 が引く alice-serial (LicenseRef-Proprietary、git branch main) を license の例外と allow-git に足した
 - `scripts/advisory_hold_guard.py` / `scripts/test_advisory_hold_guard.py` を共有の新しい版にした (保留ごとの `reason` と `until_release`、`scope = "lock-only"`、77 通り) 保留が 0 件の時は deny.toml / .cargo/audit.toml / cargo audit の行が何も無視しないことを検査する
