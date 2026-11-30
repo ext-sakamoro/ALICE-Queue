@@ -71,6 +71,11 @@ allow = ["LicenseRef-Proprietary"]
 name = "alice-sign"
 allow = ["LicenseRef-Proprietary"]
 
+# alice-text 3.0.0 reads and writes dates through the calendar of alice-ephemeris (LicenseRef-Proprietary, git branch main)
+[[licenses.exceptions]]
+name = "alice-ephemeris"
+allow = ["LicenseRef-Proprietary"]
+
 [bans]
 multiple-versions = "warn"
 wildcards = "allow"   # path dependencies have no registry version
@@ -84,6 +89,7 @@ allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = [
     "https://github.com/ext-sakamoro/ALICE-Crypto",
     "https://github.com/ext-sakamoro/ALICE-DetMath",
+    "https://github.com/ext-sakamoro/ALICE-Ephemeris",
     "https://github.com/ext-sakamoro/ALICE-Serial",
     "https://github.com/ext-sakamoro/ALICE-Sign",
     "https://github.com/ext-sakamoro/ALICE-Text",
