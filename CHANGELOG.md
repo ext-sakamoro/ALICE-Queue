@@ -20,6 +20,7 @@ All notable changes to ALICE-Queue will be documented in this file.
 - `deny.toml`: alice-queue と alice-crypto を crate 単位の exception で許可、alice-crypto が固定 commit で取る ALICE-Sign の git source を許可
 
 ### Changed
+- CI: 公開文の検査 (`scripts/public_text.sh` / `.github/workflows/public-text.yml` / `scripts/test_public_text.py`) を ALICE-Audit の版にそろえ、検査器の pin を ALICE-Law a5824065 に上げた 枝の最初の push はその push が新しく公開する commit だけを読む
 - 依存: alice-text の要求を `"3"` にした (3.0.0、多言語表の map は順序付き、payload の byte は同じ) `text` feature の試験 152 件が 3.0.0 で通る
 - 依存: alice-text の要求を `">=2.0.0, <4"` に広げる (ALICE-Text 3.0.0 への移行の橋、解決は 2 のまま) Text 3.0.0 は保存する payload を alice-serial の bincode1 で書き (byte は同じ)、多言語表の map を順序付きにする この crate が使う範囲は 3.0.0 で build と試験が通る (`text` feature、152 件)
 - `deny.toml`: 隣の ALICE-Text (2b4449be) が LicenseRef-Proprietary になり alice-zip を git で引くので、alice-text の license の例外 (LicenseRef-Proprietary) と allow-git の ALICE-Zip を足した (alice-zip は Text が引く rev でも隣の checkout でも Apache-2.0 で、既に allow にある) この crate も LicenseRef-Proprietary なので依存の向きは変わらない
