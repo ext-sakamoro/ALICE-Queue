@@ -212,7 +212,7 @@ mod tests {
     use super::*;
 
     fn kp(seed: u8) -> KeyPair {
-        KeyPair::from_seed([seed; 32])
+        KeyPair::from_seed(&[seed; 32])
     }
 
     #[test]

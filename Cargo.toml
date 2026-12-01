@@ -27,7 +27,7 @@ memmap2 = "0.9"
 blake3 = "1.5"
 alice-crypto = { git = "https://github.com/ext-sakamoro/ALICE-Crypto", branch = "main", version = "0.7.0", optional = true, default-features = false, features = ["std"] }
 alice-text = { git = "https://github.com/ext-sakamoro/ALICE-Text", branch = "main", version = "3", optional = true, default-features = false }
-alice-sign = { version = "0.2", git = "https://github.com/ext-sakamoro/ALICE-Sign", branch = "main" }
+alice-sign = { version = "0.3", git = "https://github.com/ext-sakamoro/ALICE-Sign", branch = "main" }
 
 [profile.bench]
 opt-level = 3
