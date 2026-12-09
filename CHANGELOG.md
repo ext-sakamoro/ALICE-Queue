@@ -5,6 +5,7 @@ All notable changes to ALICE-Queue will be documented in this file.
 ## [Unreleased]
 
 ### Security
+- 共有の `scripts/advisory_hold_guard.py` と試験を ALICE-Law 616619e の版にした 保留に `lock` (root 以外の追跡している Cargo.lock) を書くとその lock で版・依存元・他の版を照合し、`.cargo/audit.toml` に同じ lock と同じ日付を名指しする行を求める この repo の保留は変わらない (0 件) `.github/shared-files-pin` も 616619e へ
 - serde / serde_core / serde_derive を 1.0.229 から 1.0.230 へ (1.0.229 が取り下げられた、Cargo.lock、他の依存は動かしていない)
 - serde_json を 1.0.154 から 1.0.157 へ (RUSTSEC-2026-0649 / RUSTSEC-2026-0650、Cargo.lock 1 個、他の依存は動かしていない)
 - 依存: alice-sign を 0.3 に上げた 公開鍵は読む時に検査され (曲線上に無い点・正規でない符号化・位数の小さい点を拒む)、`KeyPair::from_seed` は seed を参照で取る 鍵・署名の byte 列は同じ
